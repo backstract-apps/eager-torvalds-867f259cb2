@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eager-torvalds-867f259cb2-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-e4c3ae-coll-a276eef9178c42aca5e3310e3a851cee/ # e.g. /infallible-naveen-... eager-torvalds-867f259cb2/
+  scaleTargetRef:
+    name: eager-torvalds-867f259cb2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eager-torvalds-867f259cb2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
